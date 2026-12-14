@@ -38,6 +38,11 @@ flowchart LR
 
 ## 1) Fine-tuning Gemma 3 1B (main part)
 
+<p align="center">
+  <img src="docs/t4_gemma.gif" alt="Fine-tuned Gemma t4" width="560"><br>
+  <em>Fine-tuned Gemma 3 1B running fully offline on maze t4 (text only, 52 steps). Video sped up 24×.</em>
+</p>
+
 Gemini cannot be fine-tuned on the free API, so I fine-tuned Google's open model **Gemma 3 1B** (text only).
 
 **Pipeline**
@@ -67,7 +72,7 @@ Gemini cannot be fine-tuned on the free API, so I fine-tuned Google's open model
 
 | Gemini (camera + sensors): 6 steps, 3× speed | Fine-tuned Gemma (text only): 52 steps, 24× speed |
 |---|---|
-| <img src="docs/t4_gemini.gif" width="380"> | <img src="docs/t4_gemma.gif" width="380"> |
+| <img src="docs/t4_gemini.gif" width="320"> | <img src="docs/t4_gemma.gif" width="320"> |
 
 Without the camera, the small model cannot see the green goal straight ahead and explores the right half of the maze first.
 

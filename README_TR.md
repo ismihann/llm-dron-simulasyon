@@ -38,6 +38,11 @@ flowchart LR
 
 ## 1) Gemma 3 1B'ye fine-tuning (ana kısım)
 
+<p align="center">
+  <img src="docs/t4_gemma.gif" alt="Fine-tuning'li Gemma t4" width="560"><br>
+  <em>t4 labirentinde tamamen çevrimdışı çalışan fine-tuning'li Gemma 3 1B (sadece metin, 52 adım). Video 24 kat hızlandırıldı.</em>
+</p>
+
 Ücretsiz Gemini API'de fine-tuning yapılamadığı için Google'ın açık modeli **Gemma 3 1B**'ye (sadece metin) fine-tuning yaptım.
 
 **Akış**
@@ -67,7 +72,7 @@ flowchart LR
 
 | Gemini (kamera + sensör): 6 adım, 3 kat hızlı | Fine-tuning'li Gemma (sadece metin): 52 adım, 24 kat hızlı |
 |---|---|
-| <img src="docs/t4_gemini.gif" width="380"> | <img src="docs/t4_gemma.gif" width="380"> |
+| <img src="docs/t4_gemini.gif" width="320"> | <img src="docs/t4_gemma.gif" width="320"> |
 
 Kamera olmadığı için küçük model tam karşıdaki yeşil hedefi göremiyor ve önce labirentin sağ yarısını geziyor.
 
