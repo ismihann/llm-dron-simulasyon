@@ -1,0 +1,24 @@
+# API anahtari - ASLA depoya gonderme
+api_anahtari.txt
+
+# Calisma ciktilari
+llm_kayit.txt
+kamera_kayit/
+hafiza_*.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Webots
+*.wbproj
+.*.wbproj
+
+# Fine-tuning: buyuk model dosyalari ve uretilen veri (GitHub'a gitmez)
+model/
+*.gguf
+ft_veri/
+*.yedek
+
+# Eski surum yedekleri (icinde api_anahtari.txt var)
+yedekler/

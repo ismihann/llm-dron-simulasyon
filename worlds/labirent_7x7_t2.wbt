@@ -1,0 +1,751 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+
+WorldInfo {
+  info [ "LLM labirent dronu - 7x7, tohum 2, cikis orta" ]
+  title "LLM Labirent 7x7 t2"
+  basicTimeStep 8
+  defaultDamping Damping {
+    linear 0.5
+    angular 0.5
+  }
+}
+Viewpoint {
+  orientation 0 1 0 1.1
+  position -8.4 0 18.2
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 20 20
+  floorTileSize 2 2
+  wallHeight 0.05
+}
+DEF CIKIS Solid {
+  translation 2.00 -2.00 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0 0.8 0 roughness 1 metalness 0 }
+      geometry Box { size 1.8 1.8 0.01 }
+    }
+  ]
+  name "cikis"
+}
+Solid {
+  translation -7.00 -6.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar0"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -1.00 -6.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar1"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 7.00 -6.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar2"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -7.00 -4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar3"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -5.00 -4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar4"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 1.00 -4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar5"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 3.00 -4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar6"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 7.00 -4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar7"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -7.00 -2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar8"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -5.00 -2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar9"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -3.00 -2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar10"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -1.00 -2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar11"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 1.00 -2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar12"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 3.00 -2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar13"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 5.00 -2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar14"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 7.00 -2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar15"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -7.00 0.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar16"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -5.00 0.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar17"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -1.00 0.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar18"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 1.00 0.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar19"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 5.00 0.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar20"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 7.00 0.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar21"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -7.00 2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar22"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -3.00 2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar23"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 3.00 2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar24"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 7.00 2.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar25"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -7.00 4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar26"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -3.00 4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar27"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -1.00 4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar28"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 1.00 4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar29"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 3.00 4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar30"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 7.00 4.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar31"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -7.00 6.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar32"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -5.00 6.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar33"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -1.00 6.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar34"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 1.00 6.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar35"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation 7.00 6.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 0.10 2.10 1.60 }
+    }
+  ]
+  name "duvar36"
+  boundingObject Box { size 0.10 2.10 1.60 }
+}
+Solid {
+  translation -6.00 -7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar37"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation -6.00 1.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar38"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation -6.00 7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar39"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation -4.00 -7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar40"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation -4.00 -5.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar41"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation -4.00 7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar42"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation -2.00 -7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar43"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation -2.00 -3.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar44"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation -2.00 3.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar45"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation -2.00 7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar46"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 0.00 -7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar47"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 0.00 7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar48"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 2.00 -7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar49"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 2.00 1.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar50"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 2.00 7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar51"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 4.00 -7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar52"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 4.00 1.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar53"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 4.00 3.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar54"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 4.00 5.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar55"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 4.00 7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar56"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 6.00 -7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar57"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 6.00 3.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar58"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+Solid {
+  translation 6.00 7.00 0.80
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.7 0.6 roughness 1 metalness 0 }
+      geometry Box { size 2.10 0.10 1.60 }
+    }
+  ]
+  name "duvar59"
+  boundingObject Box { size 2.10 0.10 1.60 }
+}
+DEF DRON Mavic2Pro {
+  translation -6.00 -6.00 0.1
+  controller "hover_kontrol"
+  customData "{\"boyut\": 7, \"hucre\": 2.0, \"cikis\": [2.0, -2.0], \"hedef\": \"Hedef (yesil zemin) labirentin ICINDE, (2, -2) hucresinde.\", \"tohum\": 2}"
+  bodySlot [
+    Camera {
+      translation 0.12 0 0.04
+      rotation 0 1 0 0.12
+      name "genis kamera"
+      fieldOfView 2.8
+      width 512
+      height 256
+      projection "spherical"
+    }
+    DistanceSensor {
+      translation 0.2 0 0
+      rotation 0 0 1 0
+      name "on mesafe"
+      lookupTable [
+        0 0 0
+        4 4 0
+      ]
+    }
+    DistanceSensor {
+      translation 0 0.2 0
+      rotation 0 0 1 1.5708
+      name "sol mesafe"
+      lookupTable [
+        0 0 0
+        4 4 0
+      ]
+    }
+    DistanceSensor {
+      translation 0 -0.2 0
+      rotation 0 0 1 -1.5708
+      name "sag mesafe"
+      lookupTable [
+        0 0 0
+        4 4 0
+      ]
+    }
+    DistanceSensor {
+      translation -0.2 0 0
+      rotation 0 0 1 3.1416
+      name "arka mesafe"
+      lookupTable [
+        0 0 0
+        4 4 0
+      ]
+    }
+  ]
+}
