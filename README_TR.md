@@ -165,7 +165,7 @@ llm_labirent_dron/
 
 **Yeni labirent üretmek:** `python araclar/labirent_uret.py --boyut 7 --tohum 5 --dongu 0.12 --cikis orta`
 
-## Teşekkür ve kaynaklar
+## Kaynaklar
 
 - Uçuş kontrolcüsü, Cyberbotics Ltd.'nin **Webots Mavic 2 Pro örnek kontrolcüsünden** uyarlanmıştır (Apache License 2.0).
 - **Gemma 3**, Google'a aittir (Gemma Kullanım Şartları). Fine-tuning **Kaggle**'da **Unsloth** ile yapıldı, yerelde **Ollama** ile çalıştırıldı.
