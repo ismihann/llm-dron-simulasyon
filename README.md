@@ -6,7 +6,7 @@
 - Fine-tuning, modelin eğitimde görmediği labirentlerdeki kavşak kararlarında öğretmenle uyuşmasını **%39'dan %96'ya** çıkardı (200 sızıntısız doğrulama örneği).
 - Hiç görmediği **30 yeni labirentin 30'unu** çözdü, ortalama **21,2 adım**. Sağ el kuralı aynı labirentlerin 23'ünü çözebildi, ortalama 30,1 adım.
 - 4 test labirentinin **hepsini** çözdü (v1 t3'te döngüye giriyordu), toplam **120 adım** (sağ el kuralı 130).
-- 328 kararın **hiçbiri geçersiz değildi**. Güvenlik katmanı kararı yalnız **4 kez (%1)** değiştirdi, kararları model veriyor.
+- Bu sonuçlara **model tek başına** ulaşıyor: güvenlik katmanı kapalıyken de 30/30 (ort. 21,1 adım) ve t1–t4'te aynı adımlar. 324 kararın hiçbiri geçersiz değildi.
 - Gemini temel çizgisi (sensör + geniş açılı kamera) 16 denemenin 16'sında başarılı oldu, toplam ortalama 87,5 adım.
 
 ---
@@ -68,7 +68,8 @@ flowchart LR
 | Sağ el kuralı | 44 | 22 | 14 | 50 | **130** | 23/30, ort. 30,1 |
 | Öğretmen (taklit edilen kural) | 12 | 28 | 40 | 6 | 86 | 30/30, ort. 23,2 |
 | v1 Gemma (BFS öğretmen) | 66 | 42 | döngü | 52 | başarısız | |
-| **v2 Gemma + güvenlik katmanı** | 14 | 60 | 40 | 6 | **120** | **30/30, ort. 21,2** |
+| **v2 Gemma (tek başına)** | 14 | 60 | 40 | 6 | **120** | **30/30, ort. 21,1** |
+| v2 Gemma + güvenlik katmanı | 14 | 60 | 40 | 6 | 120 | 30/30, ort. 21,2 (koruma 328 kararda 4 kez devreye girdi) |
 | Gemini, kamera + sensör (4 deneme ort.) | 10 | 53,5 | 18 | 6 | 87,5 | |
 
 - Yeni labirentlerde model sağ el kuralından hem daha güvenilir (30/30'a karşı 23/30; sağ el kuralı döngülü labirentlerde dönüp duruyor) hem de ortalamada %30 daha kısa.
