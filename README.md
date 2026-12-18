@@ -47,7 +47,7 @@ flowchart LR
 ### Akış (v2)
 1. **Veri:** `araclar/ft_veri_uret_v2.py`, 800 rastgele 7×7 labirent üretiyor (test labirentleri t1–t4 hariç) ve içlerinde sanal bir dron gezdiriyor. Her kavşakta **gerçek dronun modele gönderdiği metnin birebir aynısını** kaydediyor ve yanına öğretmenin seçtiği yönü yazıyor. Aynı metin bir kez tutuluyor; doğrulama setinde eğitimdeki metinlerin hiçbiri yok (sızıntı 0). Sonuç: **8335 eğitim** ve 544 doğrulama örneği.
 2. **Öğretmen:** Sadece metinde yazan bilgiyle karar veriyor. Aday yönler çıkmaz olmayan açık yönler; her biri için *hedefe Manhattan uzaklığı + 1,5 × o yöne gidilme sayısı − 0,25 (düz gidiyorsa)* hesaplanıyor, en düşük puanlı yön etiket oluyor. Katsayılar test labirentlerinde değil, ayrı 300 rastgele labirentte seçildi.
-3. **Eğitim:** `gemma_labirent_finetune_v2.ipynb`, Kaggle T4 GPU'sunda **Unsloth** ile çalışıyor. LoRA (r = 16), 1 epoch, kayıp yalnız cevap kısmından hesaplanıyor. 1 milyar parametrenin yaklaşık 13 milyonu (%1,3) eğitiliyor. Defter aynı zamanda modeli sanal dronda deniyor ve sonuçları `degerlendirme.json`'a yazıyor.
+3. **Eğitim:** `gemma_labirent_finetune_v2.ipynb`, Kaggle T4 GPU'sunda **Unsloth** ile çalışıyor. LoRA (r = 16), 1 epoch, kayıp yalnız cevap kısmından hesaplanıyor. 1 milyar parametrenin yaklaşık 13 milyonu (%1,3) eğitiliyor. 551 adımda loss 0,69'dan 0,006'ya indi (`egitim_log.json`); eğitim T4'te yaklaşık 3,5 saat sürdü. Defter aynı zamanda modeli sanal dronda deniyor ve sonuçları `degerlendirme.json`'a yazıyor.
 4. **Kullanım:** Model GGUF Q8_0 biçiminde (1,07 GB, [Releases](https://github.com/ismihann/llm-dron-simulasyon/releases)). `ollama create gemma-labirent-v2 -f Modelfile_v2` ile yükleniyor, `MODEL_TURU = "yerel"` ile seçiliyor.
 5. **Güvenlik katmanı:** `karar_mantigi.salinim_korumasi`, modelin seçtiği yön duvarsa, çıkmaz olarak işaretliyse ya da en az 2 kez gidilmişken daha az gidilmiş bir yol varsa kararı en az gidilmiş yöne çeviriyor. Dron her değişikliği `[KORUMA]` olarak yazıyor.
 
@@ -168,7 +168,7 @@ llm_labirent_dron/
 2. [Releases](https://github.com/ismihann/llm-dron-simulasyon/releases) sayfasından `gemma-3-1b-it.Q8_0.gguf` ve `Modelfile_v2` dosyalarını aynı klasöre indir, o klasörde `ollama create gemma-labirent-v2 -f Modelfile_v2` komutunu çalıştır.
 3. `llm_karar.py` içinde `MODEL_TURU = "yerel"` olsun, Webots'ta `worlds/labirent_7x7_t1.wbt` dosyasını aç (**Tools → Preferences → Python command** kısmına Python yolunu yaz) ve ▶'ye bas. Ollama kapalıysa dron o adımda sağ el kuralına geçer ve bunu konsola yazar.
 
-**Modeli kendin eğitmek istersen:** `gemma_labirent_finetune_v2.ipynb` defterini Kaggle'a aktar, GPU T4 ve Internet'i aç, *Save & Run All* de (yaklaşık 2,5 saat). Defter veriyi kendisi üretir; çıktı sekmesinden `.gguf` ve `Modelfile_v2` iner.
+**Modeli kendin eğitmek istersen:** `gemma_labirent_finetune_v2.ipynb` defterini Kaggle'a aktar, GPU T4 ve Internet'i aç, *Save & Run All* de (toplam yaklaşık 4 saat). Defter veriyi kendisi üretir; çıktı sekmesinden `.gguf` ve `Modelfile_v2` iner.
 
 **Testler:** `pip install pytest` ve proje kökünde `python -m pytest -q` (Webots ve GPU gerekmez).
 
