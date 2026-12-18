@@ -1,0 +1,45 @@
+Labirent: 7x7, cikis (-2.0, 2.0)
+Kalkis basliyor.
+Klavye: ok tuslari veya W/A/S/D  (once 3D gorunume tikla)
+LLM modu. Model: gemma-labirent-v2
+Iyilestirmeler: strateji=False  cikmaz=True  hafiza=False  goruntu_bol=False  hedef_koord=True
+HAZIR  hucre=(-6, -6)  yon=0 derece  |  on:ACIK  sol:ACIK  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 1, adim: 0
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: dogu  |  Neden: Hedefe yaklastiran ve az gidilen yon dogu.
+Komut 1: ileri
+HAZIR  hucre=(-4, -6)  yon=0 derece  |  on:ACIK  sol:duvar  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 2, adim: 1
+[KORIDOR] tek yol: dogu
+Komut 2: ileri
+HAZIR  hucre=(-2, -6)  yon=0 derece  |  on:ACIK  sol:ACIK  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 3, adim: 2
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: kuzey  |  Neden: Hedefe yaklastiran ve az gidilen yon kuzey.
+Komut 3: sol
+HAZIR  hucre=(-2, -6)  yon=90 derece  |  on:ACIK  sol:ACIK  sag:ACIK  |  bu hucreye 1. gelis, farkli hucre: 3, adim: 2
+Komut 4: ileri
+HAZIR  hucre=(-2, -4)  yon=90 derece  |  on:ACIK  sol:ACIK  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 4, adim: 3
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: kuzey  |  Neden: Hedefe yaklastiran ve az gidilen yon kuzey.
+Komut 5: ileri
+HAZIR  hucre=(-2, -2)  yon=90 derece  |  on:ACIK  sol:duvar  sag:ACIK  |  bu hucreye 1. gelis, farkli hucre: 5, adim: 4
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: kuzey  |  Neden: Hedefe yaklastiran ve az gidilen yon kuzey.
+Komut 6: ileri
+HAZIR  hucre=(-2, 0)  yon=90 derece  |  on:ACIK  sol:ACIK  sag:ACIK  |  bu hucreye 1. gelis, farkli hucre: 6, adim: 5
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: kuzey  |  Neden: Hedefe yaklastiran ve az gidilen yon kuzey.
+Komut 7: ileri
+HAZIR  hucre=(-2, 2)  yon=90 derece  |  on:duvar  sol:ACIK  sag:ACIK  |  bu hucreye 1. gelis, farkli hucre: 7, adim: 6
+************************************************************
+*** CIKIS BULUNDU!  Mod: llm
+*** LLM'e soru    : 5
+*** Koruma        : 0
+*** Bilgi seviyesi: 5
+*** Iyilestirme   : strateji=False cikmaz=True hafiza=False goruntu_bol=False hedef_koord=True
+*** Bakis donusu  : 0 (fotograf icin)
+*** Komut sayisi : 7
+*** Hucre adimi  : 6
+*** Farkli hucre : 7
+*** Sure         : 46.1 s (simulasyon)
+*** Yol: [(-6, -6), (-4, -6), (-2, -6), (-2, -4), (-2, -2), (-2, 0), (-2, 2)]
+************************************************************
+[HAFIZA] Kaydedildi: hafiza_7x7_t4.json

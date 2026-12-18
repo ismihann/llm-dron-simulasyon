@@ -4,7 +4,7 @@
 
 **Ana sonuçlar (fine-tuning v2)**
 - Fine-tuning, modelin eğitimde görmediği labirentlerdeki kavşak kararlarında öğretmenle uyuşmasını **%39'dan %96'ya** çıkardı (200 sızıntısız doğrulama örneği).
-- Hiç görmediği **30 yeni labirentin 30'unu** çözdü, ortalama **21,2 adım**. Sağ el kuralı aynı labirentlerin 23'ünü çözebildi, ortalama 30,1 adım.
+- Hiç görmediği **30 yeni labirentin 30'unu** çözdü, ortalama **21,1 adım**. Sağ el kuralı aynı labirentlerin 23'ünü çözebildi, ortalama 30,1 adım.
 - 4 test labirentinin **hepsini** çözdü (v1 t3'te döngüye giriyordu), toplam **120 adım** (sağ el kuralı 130).
 - Bu sonuçlara **model tek başına** ulaşıyor: güvenlik katmanı kapalıyken de 30/30 (ort. 21,1 adım) ve t1–t4'te aynı adımlar. 324 kararın hiçbiri geçersiz değildi.
 - Gemini temel çizgisi (sensör + geniş açılı kamera) 16 denemenin 16'sında başarılı oldu, toplam ortalama 87,5 adım.
@@ -32,7 +32,7 @@ flowchart LR
 
 1. **Uçuş kontrolü.** Yükseklik, roll, pitch ve yaw için PID döngüleri (Webots Mavic 2 Pro örneğinden uyarlandı) ve GPS ile konum tutma. Her komut dronu tam bir hücre (2 m) ilerletiyor.
 2. **Algılama.** Dört mesafe sensörü açık yönleri ve koridor uzunluğunu ölçüyor. Yaklaşık 160°'lik geniş açılı kamerayı Gemini temel çizgisi kullanıyor.
-3. **Harita ve çıkmaz işaretleme.** Kontrolcü gezilen hücreleri kaydediyor. Her sorudan önce açık yönlerin her birini test ediyor: *Bu yöne gidersem, bulunduğum hücreye geri dönmeden hedefe ya da gidilmemiş bir hücreye ulaşabilir miyim?* Ulaşamıyorsa modele o yönün kesin olarak çıkmaz olduğu ve hâlâ keşfedilmeye değer yönlerin listesi bildiriliyor.
+3. **Harita ve çıkmaz işaretleme.** Kontrolcü gezilen hücreleri kaydediyor. Her sorudan önce açık yönlerin her birini test ediyor: *Bu yöne gidersem, bulunduğum hücreye geri dönmeden hedefe ya da gidilmemiş bir hücreye ulaşabilir miyim?* Ulaşamıyorsa modele o yönün kesin olarak çıkmaz olduğu ve hâlâ keşfedilmeye değer yönlerin listesi bildiriliyor. Bu hesabı **kod** yapıyor (`karar_mantigi.yon_cikmaz_mi`); model yalnız sonucu metin olarak okuyup yönü seçiyor.
 4. **Karar.** Modele sadece kavşaklarda soruluyor, cevap `{"yon": "...", "neden": "..."}` biçiminde geliyor.
 
 ## 1) Gemma 3 1B'ye fine-tuning (ana kısım)
@@ -42,7 +42,7 @@ flowchart LR
 ### Akış (v2)
 1. **Veri:** `araclar/ft_veri_uret_v2.py`, 800 rastgele 7×7 labirent üretiyor (test labirentleri t1–t4 hariç) ve içlerinde sanal bir dron gezdiriyor. Her kavşakta **gerçek dronun modele gönderdiği metnin birebir aynısını** kaydediyor ve yanına öğretmenin seçtiği yönü yazıyor. Aynı metin bir kez tutuluyor; doğrulama setinde eğitimdeki metinlerin hiçbiri yok (sızıntı 0). Sonuç: **8335 eğitim** ve 544 doğrulama örneği.
 2. **Öğretmen:** Sadece metinde yazan bilgiyle karar veriyor. Aday yönler çıkmaz olmayan açık yönler; her biri için *hedefe Manhattan uzaklığı + 1,5 × o yöne gidilme sayısı − 0,25 (düz gidiyorsa)* hesaplanıyor, en düşük puanlı yön etiket oluyor. Katsayılar test labirentlerinde değil, ayrı 300 rastgele labirentte seçildi.
-3. **Eğitim:** `gemma_labirent_finetune_v2.ipynb`, Kaggle T4 GPU'sunda **Unsloth** ile çalışıyor. LoRA (r = 16), 1 epoch, kayıp yalnız cevap kısmından hesaplanıyor. 1 milyar parametrenin yaklaşık 13 milyonu (%1,3) eğitiliyor. 551 adımda loss 0,69'dan 0,006'ya indi (`egitim_log.json`); eğitim T4'te yaklaşık 3,5 saat sürdü. Defter aynı zamanda modeli sanal dronda deniyor ve sonuçları `degerlendirme.json`'a yazıyor.
+3. **Eğitim:** `gemma_labirent_finetune_v2.ipynb`, Kaggle T4 GPU'sunda **Unsloth** ile çalışıyor. LoRA (r = 16), 1 epoch, kayıp yalnız cevap kısmından hesaplanıyor. 1 milyar parametrenin yaklaşık 13 milyonu (%1,3) eğitiliyor. 551 adımda loss 0,69'dan 0,006'ya indi ([`sonuclar/egitim_log.json`](sonuclar/egitim_log.json)); eğitim T4'te yaklaşık 3,5 saat sürdü. Defter aynı zamanda modeli sanal dronda deniyor ve sonuçları [`sonuclar/degerlendirme.json`](sonuclar/degerlendirme.json)'a yazıyor.
 4. **Kullanım:** Model GGUF Q8_0 biçiminde (1,07 GB, [Releases](https://github.com/ismihann/llm-dron-simulasyon/releases)). `ollama create gemma-labirent-v2 -f Modelfile_v2` ile yükleniyor, `MODEL_TURU = "yerel"` ile seçiliyor.
 5. **Güvenlik katmanı:** `karar_mantigi.salinim_korumasi`, modelin seçtiği yön duvarsa, çıkmaz olarak işaretliyse ya da en az 2 kez gidilmişken daha az gidilmiş bir yol varsa kararı en az gidilmiş yöne çeviriyor. Dron her değişikliği `[KORUMA]` olarak yazıyor.
 
@@ -55,7 +55,7 @@ flowchart LR
 | Ham Gemma 3 1B | %39,0 |
 | **Fine-tuning'li Gemma 3 1B (v2)** | **%96,0** |
 
-**Labirentte** (hücre adımı). t1–t4 **Webots'ta** koşuldu; yeni 30 labirent, Webots'taki kuralların aynısıyla çalışan sanal dronda (`araclar/labirent_sim.py`) denendi. Sanal dron, v2 modelin Webots'taki dört sonucunu da (14, 60, 40, 6) ve sağ el kuralınınkileri (44, 22, 14, 50) birebir veriyor.
+**Labirentte** (hücre adımı). t1–t4 **Webots'ta** koşuldu; yeni 30 labirent, Webots'taki kuralların aynısıyla çalışan sanal dronda (`araclar/labirent_sim.py`) denendi. Sanal dron, v2 modelin Webots'taki dört sonucunu da (14, 60, 40, 6) ve sağ el kuralınınkileri (44, 22, 14, 50) birebir veriyor. Webots konsol kayıtları: [`sonuclar/`](sonuclar/).
 
 | | t1 | t2 | t3 | t4 | **Toplam** | 30 yeni labirent |
 |---|---|---|---|---|---|---|
@@ -121,7 +121,7 @@ Ayrıca beş bilgi seviyesini karşılaştırdım. "Sensör + tek geniş açıl�
 
 - Sadece simülasyon, 7×7 labirentler.
 - Fine-tuning'li model sadece metin görüyor, Gemini temel çizgisi kamera görüntüsünü de görüyor.
-- v2'nin öğretmeni bir kural; model bu kuralı taklit ediyor, ondan daha iyi bir strateji keşfetmiyor. Yeni labirentlerde öğretmenden biraz kısa yol bulması (21,2'ye karşı 23,2) küçük farklardan geliyor.
+- v2'nin öğretmeni bir kural; model bu kuralı taklit ediyor, ondan daha iyi bir strateji keşfetmiyor. Yeni labirentlerde öğretmenden biraz kısa yol bulması (21,1'e karşı 23,2) küçük farklardan geliyor.
 - Model hedefin koordinatını biliyor, sağ el kuralı bilmiyor.
 - Ücretsiz Gemini API kullanıldı: meşgul (503) ve kota (429) hataları daha küçük bir modele geçişe neden olabiliyor.
 
@@ -143,6 +143,7 @@ llm_labirent_dron/
 │   ├── ft_veri_uret_v2.py           # v2 veri üretici (metindeki bilgiyle karar veren öğretmen)
 │   └── labirent_sim.py              # Webots'suz sanal dron (kapalı döngü deneme)
 ├── tests/test_labirent.py           # otomatik testler (pytest)
+├── sonuclar/                        # ham sonuçlar: degerlendirme.json, egitim_log.json, Webots v2 kayıtları (t1–t4)
 ├── gemma_labirent_finetune.ipynb    # v1 Kaggle defteri
 └── gemma_labirent_finetune_v2.ipynb # v2 Kaggle defteri (çıktılarıyla)
 ```

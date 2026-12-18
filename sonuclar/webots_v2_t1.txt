@@ -1,0 +1,79 @@
+Labirent: 7x7, cikis (0.0, 0.0)
+Kalkis basliyor.
+Klavye: ok tuslari veya W/A/S/D  (once 3D gorunume tikla)
+LLM modu. Model: gemma-labirent-v2
+Iyilestirmeler: strateji=False  cikmaz=True  hafiza=False  goruntu_bol=False  hedef_koord=True
+HAZIR  hucre=(-6, -6)  yon=0 derece  |  on:ACIK  sol:ACIK  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 1, adim: 0
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: dogu  |  Neden: Hedefe yaklastiran ve az gidilen yon dogu.
+Komut 1: ileri
+HAZIR  hucre=(-4, -6)  yon=0 derece  |  on:ACIK  sol:ACIK  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 2, adim: 1
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: dogu  |  Neden: Hedefe yaklastiran ve az gidilen yon dogu.
+Komut 2: ileri
+HAZIR  hucre=(-2, -6)  yon=0 derece  |  on:ACIK  sol:duvar  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 3, adim: 2
+[KORIDOR] tek yol: dogu
+Komut 3: ileri
+HAZIR  hucre=(0, -6)  yon=0 derece  |  on:ACIK  sol:duvar  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 4, adim: 3
+[KORIDOR] tek yol: dogu
+Komut 4: ileri
+HAZIR  hucre=(2, -6)  yon=0 derece  |  on:duvar  sol:ACIK  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 5, adim: 4
+[KORIDOR] tek yol: kuzey
+Komut 5: sol
+HAZIR  hucre=(2, -6)  yon=90 derece  |  on:ACIK  sol:ACIK  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 5, adim: 4
+Komut 6: ileri
+HAZIR  hucre=(2, -4)  yon=90 derece  |  on:ACIK  sol:ACIK  sag:ACIK  |  bu hucreye 1. gelis, farkli hucre: 6, adim: 5
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: kuzey  |  Neden: Hedefe yaklastiran ve az gidilen yon kuzey.
+Komut 7: ileri
+HAZIR  hucre=(2, -2)  yon=90 derece  |  on:ACIK  sol:ACIK  sag:ACIK  |  bu hucreye 1. gelis, farkli hucre: 7, adim: 6
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: kuzey  |  Neden: Hedefe yaklastiran ve az gidilen yon kuzey.
+Komut 8: ileri
+HAZIR  hucre=(2, 0)  yon=90 derece  |  on:ACIK  sol:duvar  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 8, adim: 7
+[KORIDOR] tek yol: kuzey
+Komut 9: ileri
+HAZIR  hucre=(2, 2)  yon=90 derece  |  on:ACIK  sol:duvar  sag:ACIK  |  bu hucreye 1. gelis, farkli hucre: 9, adim: 8
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: kuzey  |  Neden: Hedefe yaklastiran ve az gidilen yon kuzey.
+Komut 10: ileri
+HAZIR  hucre=(2, 4)  yon=90 derece  |  on:duvar  sol:duvar  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 10, adim: 9
+[CIKMAZ] geri donuluyor
+Komut 11: geri
+HAZIR  hucre=(2, 4)  yon=-90 derece  |  on:ACIK  sol:duvar  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 10, adim: 9
+Komut 12: ileri
+HAZIR  hucre=(2, 2)  yon=-90 derece  |  on:ACIK  sol:ACIK  sag:duvar  |  bu hucreye 2. gelis, farkli hucre: 10, adim: 10
+[EK BILGI] CIKMAZ UYARISI (kesin bilgi): KUZEY yonu (2, 4) tamamen gezilmis ve hedefe cikmayan bir bolgeye gidiyor, girme. | Hedefe ya da henuz kesfedilmemis yerlere giden yon(ler): DOGU (4, 2), GUNEY (2, 0). Bunlardan birini sec.
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: guney  |  Neden: Hedefe yaklastiran ve az gidilen yon guney.
+Komut 13: ileri
+HAZIR  hucre=(2, 0)  yon=-90 derece  |  on:ACIK  sol:duvar  sag:duvar  |  bu hucreye 2. gelis, farkli hucre: 10, adim: 11
+[KORIDOR] tek yol: guney
+Komut 14: ileri
+HAZIR  hucre=(2, -2)  yon=-90 derece  |  on:ACIK  sol:ACIK  sag:ACIK  |  bu hucreye 2. gelis, farkli hucre: 10, adim: 12
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: bati  |  Neden: Hedefe yaklastiran ve az gidilen yon bati.
+Komut 15: sag
+HAZIR  hucre=(2, -2)  yon=-180 derece  |  on:ACIK  sol:ACIK  sag:ACIK  |  bu hucreye 2. gelis, farkli hucre: 10, adim: 12
+Komut 16: ileri
+HAZIR  hucre=(0, -2)  yon=-180 derece  |  on:ACIK  sol:duvar  sag:ACIK  |  bu hucreye 1. gelis, farkli hucre: 11, adim: 13
+[LLM] Soruluyor... (yerel model, sadece metin)
+[LLM] Karar: kuzey  |  Neden: Hedefe yaklastiran ve az gidilen yon kuzey.
+Komut 17: sag
+HAZIR  hucre=(0, -2)  yon=90 derece  |  on:ACIK  sol:ACIK  sag:ACIK  |  bu hucreye 1. gelis, farkli hucre: 11, adim: 13
+Komut 18: ileri
+HAZIR  hucre=(0, 0)  yon=90 derece  |  on:ACIK  sol:duvar  sag:duvar  |  bu hucreye 1. gelis, farkli hucre: 12, adim: 14
+************************************************************
+*** CIKIS BULUNDU!  Mod: llm
+*** LLM'e soru    : 8
+*** Koruma        : 0
+*** Bilgi seviyesi: 5
+*** Iyilestirme   : strateji=False cikmaz=True hafiza=False goruntu_bol=False hedef_koord=True
+*** Bakis donusu  : 0 (fotograf icin)
+*** Komut sayisi : 18
+*** Hucre adimi  : 14
+*** Farkli hucre : 12
+*** Sure         : 105.1 s (simulasyon)
+*** Yol: [(-6, -6), (-4, -6), (-2, -6), (0, -6), (2, -6), (2, -4), (2, -2), (2, 0), (2, 2), (2, 4), (2, 2), (2, 0), (2, -2), (0, -2), (0, 0)]
+************************************************************
+[HAFIZA] Kaydedildi: hafiza_7x7_t1.json
