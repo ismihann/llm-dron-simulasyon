@@ -60,20 +60,23 @@ flowchart LR
 | Ham Gemma 3 1B | %39,0 |
 | **Fine-tuning'li Gemma 3 1B (v2)** | **%96,0** |
 
-**Labirentte** (hücre adımı). Ölçüm, Webots'taki kuralların aynısıyla çalışan sanal dronda (`araclar/labirent_sim.py`) yapıldı; bu simülasyon sağ el kuralının Webots'taki adımlarını (44, 22, 14, 50) birebir veriyor.
+**Labirentte** (hücre adımı). t1–t4 **Webots'ta** koşuldu; yeni 30 labirent, Webots'taki kuralların aynısıyla çalışan sanal dronda (`araclar/labirent_sim.py`) denendi. Sanal dron, v2 modelin Webots'taki dört sonucunu da (14, 60, 40, 6) ve sağ el kuralınınkileri (44, 22, 14, 50) birebir veriyor.
 
 | | t1 | t2 | t3 | t4 | **Toplam** | 30 yeni labirent |
 |---|---|---|---|---|---|---|
 | En kısa yol | 6 | 8 | 6 | 6 | 26 | |
 | Sağ el kuralı | 44 | 22 | 14 | 50 | **130** | 23/30, ort. 30,1 |
+| Sol el kuralı (sanal dron) | 32 | 54 | 48 | 24 | 158 | 23/30, ort. 30,7 |
 | Öğretmen (taklit edilen kural) | 12 | 28 | 40 | 6 | 86 | 30/30, ort. 23,2 |
 | v1 Gemma (BFS öğretmen) | 66 | 42 | döngü | 52 | başarısız | |
-| **v2 Gemma (tek başına)** | 14 | 60 | 40 | 6 | **120** | **30/30, ort. 21,1** |
+| **v2 Gemma (Webots, tek başına)** | 14 | 60 | 40 | 6 | **120** | **30/30, ort. 21,1** |
 | v2 Gemma + güvenlik katmanı | 14 | 60 | 40 | 6 | 120 | 30/30, ort. 21,2 (koruma 328 kararda 4 kez devreye girdi) |
 | Gemini, kamera + sensör (4 deneme ort.) | 10 | 53,5 | 18 | 6 | 87,5 | |
 
 - Yeni labirentlerde model sağ el kuralından hem daha güvenilir (30/30'a karşı 23/30; sağ el kuralı döngülü labirentlerde dönüp duruyor) hem de ortalamada %30 daha kısa.
-- t2 zayıf nokta: model 60 adım atıyor, öğretmen 28. Bir kavşakta öğretmenden sapıp uzun bir tura giriyor. Test labirentleri toplamında sağ el kuralını yalnız az farkla geçiyor.
+- Webots'ta 4 labirentte toplam 48 kavşak kararının hiçbiri geçersiz değildi, güvenlik katmanı hiç devreye girmedi (0). t4'ü en kısa yoldan (6 adım) çözdü.
+- Duvar takibi hedefe bakmıyor; sonucu labirente göre şansa bağlı. Sağ el kuralı t2 ve t3'te iyi, sol el kuralı aynı labirentlerde 54 ve 48 adım atıyor. Hedef dış duvara bağlı olmayan bir bölgedeyse ikisi de hiç çıkamıyor (yeni labirentlerin 7'si).
+- t2 zayıf nokta: model 60 adım atıyor, öğretmen 28. İkisi 21. adıma kadar aynı gidiyor; (0, 2) kavşağına ikinci gelişte öğretmenin puanları güney 3,5, batı 3,75. Model bu çok yakın seçimde batıyı seçip yaklaşık 32 adımlık bir tura giriyor. %96 doğrulukla bile tek bir kavşak hatası yolu ikiye katlayabiliyor.
 - Kamerası olan Gemini hâlâ t1–t4'te daha kısa yol buluyor; küçük model yalnız metin görüyor.
 
 ### v1 → v2: neyi, neden değiştirdim?
@@ -89,6 +92,7 @@ v2'de:
 **Öğrendiklerim**
 - Taklit öğrenmesinde öğretmenin, öğrencinin göremediği bilgiye dayanması tavanı belirliyor. v1'de sorun model değil, etiketti.
 - Doğruluk yüksek olsa da asıl ölçü kapalı döngü: %96 doğrulukla bile bir kavşaktaki hata (t2) yolu ikiye katlayabiliyor.
+- Webots'suz sanal dron, Webots sonuçlarını birebir verdiği için yüzlerce labirentte hızlı deneme yapmayı mümkün kıldı.
 - Kamera olmadan, hedefin tam karşıda olduğu ya da iki yönün eşit göründüğü yerlerde küçük model Gemini'nin gerisinde kalıyor.
 
 **t4 labirentinde yan yana (v1)**
