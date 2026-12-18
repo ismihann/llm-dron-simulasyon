@@ -27,7 +27,7 @@ ZAMAN_ASIMI = 60          # saniye
 # "yerel" : bilgisayardaki Ollama'da calisan, fine-tuning yapilmis Gemma (internet/anahtar gerekmez,
 #           sadece metin: kamera goruntusu gonderilmez)
 MODEL_TURU = "yerel"
-YEREL_MODEL = "gemma-labirent"            # Ollama'daki model adi
+YEREL_MODEL = "gemma-labirent-v2"         # Ollama'daki model adi (v1: "gemma-labirent")
 OLLAMA_ADRESI = "http://localhost:11434"
 HEDEF_BILGISI = "Cikis labirentin DOGU kenarinda (x > 5) bir aciklik."
 
@@ -109,9 +109,10 @@ _ADAYLAR = []
 
 
 def model_sec():
+    """Kullanilacak modeli dondurur. Yerel modda Ollama'daki model adini,
+    Gemini'de MODEL bossa en yeni flash modelini secer."""
     if MODEL_TURU == "yerel":
         return YEREL_MODEL
-    """Kullanilacak modeli dondurur. MODEL bossa en yeni flash modelini secer."""
     global MODEL, _ADAYLAR
     if not _ADAYLAR:
         _ADAYLAR = model_adaylari()
@@ -159,11 +160,12 @@ def yerel_sor(metin):
 
 
 def llm_sor(metin, foto=None):
+    """Tek bir soru sorar, modelin yazdigi metni dondurur.
+    Yerel modda Ollama'ya (sadece metin), Gemini'de foto verilirse (jpg dosya yolu)
+    goruntu de sorunun icine eklenir. Model yogunsa (503) once biraz bekler,
+    olmazsa bir sonraki modele gecer."""
     if MODEL_TURU == "yerel":
         return yerel_sor(metin)
-    """Tek bir soru sorar, modelin yazdigi metni dondurur.
-    foto verilirse (jpg dosya yolu) goruntu de sorunun icine eklenir.
-    Model yogunsa (503) once biraz bekler, olmazsa bir sonraki modele gecer."""
     parcalar = [{"text": metin}]
     # foto: tek bir dosya yolu ya da {yon: dosya yolu} sozlugu
     if isinstance(foto, dict):

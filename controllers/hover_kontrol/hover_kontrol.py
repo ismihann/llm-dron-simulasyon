@@ -18,6 +18,8 @@ Webots R2025a, Python. Temel ucus kodu Webots'un Mavic 2 Pro orneginden
 
 import math
 import os
+
+import karar_mantigi
 from controller import Robot, Keyboard
 
 FOTO_KLASORU = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kamera_kayit")
@@ -49,6 +51,8 @@ KAMERA_EGIM = 0.2   # kamera ne kadar asagi baksin (radyan, 0 = tam karsiya)
 STRATEJI_UYARISI = False
 # 2) Cikmaz isaretleme: kesfedilen cikmaz bolgeleri LLM'e "CIKMAZ, girme" diye soyle
 CIKMAZ_ISARETLE = True
+# v2: yerel modelin kararini denetleyen salinim korumasi (karar_mantigi.salinim_korumasi)
+GUVENLIK_KATMANI = True
 # 3) Denemeler arasi hafiza: deneme bitince haritayi kaydet, ayni labirentte
 #    bir sonraki denemede bilinen yolu ve cikmazlari LLM'e ver
 DENEMELER_ARASI_HAFIZA = False
@@ -216,6 +220,7 @@ def hafiza_metni(hucre):
 
 # ---------- LLM (Asama 5) ----------
 llm_soru_sayisi = 0
+koruma_sayisi = 0   # guvenlik katmaninin LLM kararini degistirdigi sayi
 if MOD == "llm":
     import llm_karar
     llm_karar.HEDEF_BILGISI = (f"{HEDEF_METNI} Labirent x ve y icin "
@@ -231,7 +236,7 @@ if MOD == "llm":
     print(f"Iyilestirmeler: strateji={STRATEJI_UYARISI}  cikmaz={CIKMAZ_ISARETLE}  "
           f"hafiza={DENEMELER_ARASI_HAFIZA}  goruntu_bol={GORUNTU_BOL}  "
           f"hedef_koord={HEDEF_KOORDINATI_VER}")
-    llm_karar.kaydet(f"===== Yeni deneme ({LABIRENT_ADI}), model: {llm_karar.MODEL}, "
+    llm_karar.kaydet(f"===== Yeni deneme ({LABIRENT_ADI}), model: {llm_karar.model_sec() if llm_karar.MODEL_TURU == 'yerel' else llm_karar.MODEL}, "
                      f"seviye {BILGI_SEVIYESI}, strateji={STRATEJI_UYARISI}, "
                      f"cikmaz={CIKMAZ_ISARETLE}, hafiza={DENEMELER_ARASI_HAFIZA}, "
                      f"goruntu_bol={GORUNTU_BOL}, hedef_koord={HEDEF_KOORDINATI_VER} =====")
@@ -271,7 +276,7 @@ _YON_ADIM = {"dogu": (2, 0), "kuzey": (0, 2), "bati": (-2, 0), "guney": (0, -2)}
 
 
 def komsu(h, yon):
-    return (h[0] + _YON_ADIM[yon][0], h[1] + _YON_ADIM[yon][1])
+    return karar_mantigi.komsu(h, yon)
 
 
 def cikis_hucresi():
@@ -305,21 +310,9 @@ def cikmazlari_hesapla():
 
 def yon_cikmaz_mi(hucre, yon):
     """Bu hucreden 'yon' tarafina gidilince, bu hucreye geri donmeden hedefe ya da
-    kesfedilmemis bir hucreye ulasilabiliyor mu? Ulasilamiyorsa o yon cikmazdir."""
-    hedef = cikis_hucresi()
-    ilk = komsu(hucre, yon)
-    gorulen = {hucre, ilk}
-    kuyruk = [ilk]
-    while kuyruk:
-        h = kuyruk.pop()
-        if h == hedef or h not in acik_harita:
-            return False          # hedef ya da kesfedilmemis yer var -> canli yon
-        for y in acik_harita[h]:
-            k = komsu(h, y)
-            if k not in gorulen:
-                gorulen.add(k)
-                kuyruk.append(k)
-    return True
+    kesfedilmemis bir hucreye ulasilabiliyor mu? Ulasilamiyorsa o yon cikmazdir.
+    Hesap karar_mantigi.yon_cikmaz_mi'de (kod hesaplar, LLM sadece sonucu okur)."""
+    return karar_mantigi.yon_cikmaz_mi(acik_harita, cikis_hucresi(), hucre, yon)
 
 
 def en_kisa_yol(baslangic, hedef):
@@ -467,7 +460,7 @@ def foto_cek(etiket, cihaz=None):
 def llm_karar_ver(fotolar_hazir=None):
     """Kavsakta LLM'e sorar. Seviye 4'te once etrafa bakma komutlari dondurur,
     fotograflar cekilince 'karar' komutuyla tekrar cagrilir (fotolar_hazir dolu)."""
-    global llm_soru_sayisi
+    global llm_soru_sayisi, koruma_sayisi
     acik, bos, h = mutlak_acik_yonler()
     if BILGI_SEVIYESI < 2:
         bos = None
@@ -481,7 +474,6 @@ def llm_karar_ver(fotolar_hazir=None):
         if not secenek:
             print("[CIKMAZ] geri donuluyor")
             return ["geri", "ileri"]
-    # Seviye 5 (hibrit): genis acili kameradan tek foto, donmeden
     # Yerel (fine-tuning'li) model: egitimdeki gibi sadece metin + cikmaz bilgisi, kamera yok
     if getattr(llm_karar, "MODEL_TURU", "gemini") == "yerel":
         llm_soru_sayisi += 1
@@ -495,7 +487,16 @@ def llm_karar_ver(fotolar_hazir=None):
             print(f"[LLM] Hata: {neden}. Bu adimda sag el kurali kullaniliyor.")
             return sag_duvar_karari()
         print(f"[LLM] Karar: {yon}  |  Neden: {neden}")
+        if GUVENLIK_KATMANI:
+            canli = karar_mantigi.canli_yonler(acik_harita, cikis_hucresi(), hucre, acik)
+            yeni, devrede = karar_mantigi.salinim_korumasi(yon, acik, canli, hucre, ziyaret)
+            if devrede:
+                koruma_sayisi += 1
+                print(f"[KORUMA] {yon} -> {yeni} (cikmaz ya da cok gidilmis yon)")
+                llm_karar.kaydet(f"KORUMA {hucre}: {yon} -> {yeni}")
+                yon = yeni
         return yon_komutlari(yon, h)
+    # Seviye 5 (hibrit): genis acili kameradan tek foto, donmeden
     if BILGI_SEVIYESI >= 5 and genis_kamera is not None:
         llm_soru_sayisi += 1
         on_y = llm_karar.YONLER[h]
@@ -636,6 +637,7 @@ while robot.step(timestep) != -1:
                 print(f"*** BASARISIZ: {MAKS_ADIM} adimda cikis bulunamadi. Mod: {MOD}")
             if MOD == "llm":
                 print(f"*** LLM'e soru    : {llm_soru_sayisi}")
+                print(f"*** Koruma        : {koruma_sayisi}")
                 print(f"*** Bilgi seviyesi: {BILGI_SEVIYESI}")
                 print(f"*** Iyilestirme   : strateji={STRATEJI_UYARISI} cikmaz={CIKMAZ_ISARETLE} "
                       f"hafiza={DENEMELER_ARASI_HAFIZA} goruntu_bol={GORUNTU_BOL} "
