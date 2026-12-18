@@ -37,11 +37,6 @@ flowchart LR
 
 ## 1) Gemma 3 1B'ye fine-tuning (ana kısım)
 
-<p align="center">
-  <img src="docs/t4_gemma.gif" alt="Fine-tuning'li Gemma t4" width="560"><br>
-  <em>t4 labirentinde tamamen çevrimdışı çalışan fine-tuning'li Gemma 3 1B (v1, sadece metin). Video 24 kat hızlandırıldı.</em>
-</p>
-
 Ücretsiz Gemini API'de fine-tuning yapılamadığı için Google'ın açık modeli **Gemma 3 1B**'ye (sadece metin) LoRA ile fine-tuning yaptım. İki sürüm var: v1'in neden yetersiz kaldığını bulup v2'de düzelttim.
 
 ### Akış (v2)
@@ -95,18 +90,7 @@ v2'de:
 - Webots'suz sanal dron, Webots sonuçlarını birebir verdiği için yüzlerce labirentte hızlı deneme yapmayı mümkün kıldı.
 - Kamera olmadan, hedefin tam karşıda olduğu ya da iki yönün eşit göründüğü yerlerde küçük model Gemini'nin gerisinde kalıyor.
 
-**t4 labirentinde yan yana (v1)**
-
-| Gemini (kamera + sensör): 6 adım, 3 kat hızlı | Fine-tuning'li Gemma v1 (sadece metin): 52 adım, 24 kat hızlı |
-|---|---|
-| <img src="docs/t4_gemini.gif" width="320"> | <img src="docs/t4_gemma.gif" width="320"> |
-
 ## 2) Gemini temel çizgisi (sensör + geniş açılı kamera)
-
-<p align="center">
-  <img src="docs/t4_gemini.gif" alt="Gemini t4" width="560"><br>
-  <em>t4 labirentinde Gemini temel çizgisi (en kısa yol, 6 adım). Video 3 kat hızlandırıldı.</em>
-</p>
 
 Fine-tuning'den önce sistemi `gemini-3.5-flash-lite` ile kurup geliştirdim. Dört 7×7 labirent, her birinde 4 deneme.
 
