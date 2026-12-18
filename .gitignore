@@ -22,3 +22,8 @@ ft_veri/
 
 # Eski surum yedekleri (icinde api_anahtari.txt var)
 yedekler/
+
+# Fine-tuning v2 ciktilari
+ft_veri_v2/
+model_v2/
+.pytest_cache/
